@@ -13,7 +13,7 @@ export async function authenticate(_: unknown, form: FormData) {
     secret = z.string().min(1).max(128).safeParse(form.get('password'));
   if (!name.success || !secret.success || !(await signIn(name.data, secret.data)))
     return { error: 'اطلاعات ورود نادرست است یا تعداد تلاش‌ها بیش از حد مجاز است.' };
-  redirect('/');
+  redirect('/dashboard');
 }
 export async function logout() {
   await signOut();

@@ -8,17 +8,13 @@ import { CalendarPage } from '@/components/calendar-page';
 import { Reports, StudentReport } from '@/components/reports';
 import { StudentExams } from '@/components/student';
 import { Notifications, Profile, SettingsPage } from '@/components/account';
-type Params = { section: string; detail?: string[] };
-export default async function Section({
-  params,
-  searchParams,
-}: {
-  params: Promise<Params>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
+export async function SecureSection({section,detail,searchParams}:{
+  section:string;
+  detail:string[];
+  searchParams:Promise<Record<string,string|string[]|undefined>>;
 }) {
-  const { section, detail = [] } = await params,
-    query = queryOf(await searchParams),
-    user = await requireUser(undefined, section === 'profile');
+  const query = queryOf(await searchParams);
+  const user = await requireUser(undefined, section === 'profile');
   if (detail.length > (section === 'exams' ? 2 : 1)) notFound();
   if (section === 'profile' && !detail.length) return <Profile user={user} />;
   if (section === 'notifications' && !detail.length) return <Notifications user={user} />;
@@ -27,20 +23,6 @@ export default async function Section({
     if (section === 'grades' && !detail.length) return <StudentReport id={user.id} />;
     notFound();
   }
-  if (
-    ![
-      'schools',
-      'students',
-      'attendance',
-      'calendar',
-      'exams',
-      'questions',
-      'grades',
-      'reports',
-      'settings',
-    ].includes(section)
-  )
-    notFound();
   const data = await catalog(),
     key = detail[0];
   switch (section) {
