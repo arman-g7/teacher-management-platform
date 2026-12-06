@@ -1,0 +1,10 @@
+@import '../../../(public)/public.css';
+.site-cms .site-cms-tabs a[aria-current] { border-color: var(--brand); background: var(--tint); }
+.site-cms-list { overflow-wrap: anywhere; }
+.site-cms-list li, .site-cms-list > div { padding: .65rem 0; border-top: 1px solid var(--line); }
+.site-cms-list dd { white-space: pre-wrap; }
+.site-cms-id { font-size: .79rem; }
+.site-cms .public-site { min-height: 0; }
+.site-cms .ps-hero-grid { padding: 1.5rem; }
+
+.site-cms .edit-form > fieldset { display: contents; }

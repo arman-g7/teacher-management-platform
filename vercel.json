@@ -1,1 +1,5 @@
-{ "framework": "nextjs", "crons": [{ "path": "/api/cron", "schedule": "0 4 * * *" }] }
+{
+  "framework": "nextjs",
+  "buildCommand": "node --import tsx scripts/vercel-build.ts",
+  "crons": [{ "path": "/api/cron", "schedule": "0 4 * * *" }]
+}

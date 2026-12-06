@@ -22,7 +22,7 @@ import {
 import { logout } from '@/app/actions';
 import { ThemeToggle } from './controls';
 const teacher = [
-  ['/', 'نمای کلی', LayoutDashboard],
+  ['/dashboard', 'نمای کلی', LayoutDashboard],
   ['/schools', 'مدارس و کلاس‌ها', School],
   ['/students', 'دانش‌آموزان', GraduationCap],
   ['/attendance', 'حضور و غیاب', ClipboardList],
@@ -31,10 +31,11 @@ const teacher = [
   ['/questions', 'بانک سؤال', Library],
   ['/grades', 'دفتر نمره', BookOpen],
   ['/reports', 'گزارش‌ها', Activity],
+  ['/website', 'مدیریت وب‌سایت', Library],
   ['/settings', 'تنظیمات', Settings],
 ] as const;
 const student = [
-  ['/', 'خانه', LayoutDashboard],
+  ['/dashboard', 'خانه', LayoutDashboard],
   ['/exams', 'آزمون‌های من', FileQuestion],
   ['/grades', 'کارنامهٔ من', BookOpen],
 ] as const;
@@ -72,7 +73,7 @@ export function Shell({
   return (
     <div className="workspace">
       <aside id="workspace-menu" className={'sidebar ' + (open ? 'open' : '')} aria-label="منوی اصلی">
-        <Link className="brand" href={restricted ? '/profile' : '/'} onClick={() => setOpen(false)}>
+        <Link className="brand" href={restricted ? '/profile' : '/dashboard'} onClick={() => setOpen(false)}>
           <span>
             {logo && role === 'teacher' ? <img src={'/api/files/' + logo} alt="" /> : <BookOpen size={21} />}
           </span>
@@ -88,7 +89,7 @@ export function Shell({
                 key={href}
                 href={href}
                 onClick={() => setOpen(false)}
-                aria-current={(href === '/' ? path === href : path.startsWith(href)) ? 'page' : undefined}
+                aria-current={(href === '/dashboard' ? path === href : path.startsWith(href)) ? 'page' : undefined}
               >
                 <Icon size={19} />
                 {text}

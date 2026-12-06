@@ -1,7 +1,15 @@
 import type { NextConfig } from 'next';
 const config: NextConfig = {
   poweredByHeader: false,
-  serverExternalPackages: ['pg', 'exceljs'],
+  serverExternalPackages: ['pg', 'exceljs', 'sharp'],
+  async redirects() {
+    return [{
+      source: '/:path*',
+      has: [{ type: 'host', value: 'majidshimi\\.ir' }],
+      destination: 'https://www.majidshimi.ir/:path*',
+      permanent: true,
+    }];
+  },
   async headers() {
     return [
       {
