@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { siteSettings } from './data';
-export const origin = 'https://www.majidshimi.ir';
+import { siteOrigin as origin } from './origin';
+export { origin };
 export const canIndex = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production';
 export const publicUrl = (path: string) => new URL(path,origin).href;
 export const itemPath = (collection: string, slug: string) => '/' + collection + '/' + encodeURIComponent(slug);

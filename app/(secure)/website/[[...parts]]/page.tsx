@@ -9,7 +9,7 @@ import { choice, fieldsByKind, grades, kinds, methods, publicKinds, statuses, uu
 import { Form } from '@/components/controls';
 import { ContentBody } from '@/components/site/library';
 import { Hero } from '@/components/site/ui';
-import { Editor, SiteUpload } from '@/components/site/editor-controls';
+import { ConsultationStatus, Editor, SiteUpload } from '@/components/site/editor-controls';
 import { deleteContent, deleteMedia, saveContent, updateConsultation } from '../actions';
 import './website.css';
 
@@ -165,9 +165,7 @@ async function ConsultationAdmin({id,query}:{id?:string;query:Search}) {
       <dt>{label}</dt><dd><bdi>{value}</bdi></dd></div>)}</dl>
     <Form waitForHydration action={updateConsultation.bind(null,id)}>
       <input type="hidden" name="revision" value={item.updated_at.toISOString()}/>
-      <label className="field">وضعیت<select name="status" defaultValue={item.status}>
-        {Object.entries(statuses).map(([key,title])=><option key={key} value={key}>{title}</option>)}
-      </select></label>
+      <ConsultationStatus key={item.id} initial={item.status} choices={statuses}/>
       <label className="field full">یادداشت خصوصی مدیر<textarea name="notes" rows={6} defaultValue={item.notes} maxLength={3000}/></label>
     </Form></section>;
 }

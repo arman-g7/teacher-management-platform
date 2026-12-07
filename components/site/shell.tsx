@@ -8,9 +8,9 @@ const navigation = [
   ['/question-bank', 'بانک سوالات'], ['/resources', 'جزوه‌ها و منابع'], ['/blog', 'مقالات آموزشی'],
   ['/contact','ارتباط با استاد'],
 ];
-export function PublicShell({site,children}:{site:SiteItem;children:ReactNode}) {
+export function PublicShell({site,children,fonts}:{site:SiteItem;children:ReactNode;fonts:string}) {
   const links = navigation.map(([href,title]) => <Link key={href} href={href} prefetch={false}>{title}</Link>);
-  return <div className="public-site">
+  return <div className={"public-site " + fonts}>
     <a className="ps-skip" href="#public-main">پرش به محتوا</a>
     <header className="ps-header">
       <div className="ps-container ps-nav-row">

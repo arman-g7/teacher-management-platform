@@ -92,3 +92,10 @@ export function SiteUpload({standalone=false,label='بارگذاری رسانه'
       dir="ltr" maxLength={36} onChange={event=>setFile({id:event.target.value.trim(),name:''})}/></label>}
   </div>;
 }
+
+export function ConsultationStatus({initial,choices}:{initial:string;choices:Record<string,string>}) {
+  const [value,setValue] = useState(initial);
+  return <label className="field">وضعیت<select name="status" value={value} onChange={event=>setValue(event.target.value)}>
+    {Object.entries(choices).map(([key,title])=><option key={key} value={key}>{title}</option>)}
+  </select></label>;
+}
