@@ -15,6 +15,7 @@ export function Form({
   caption = 'ذخیره',
   reset = false,
   inline = false,
+  waitForHydration = false,
 }: {
   children: ReactNode;
   operation?: string;
@@ -22,8 +23,11 @@ export function Form({
   caption?: string;
   reset?: boolean;
   inline?: boolean;
+  waitForHydration?: boolean;
 }) {
   const [state, submit, pending] = useActionState(action, {} as State);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => { if (waitForHydration) setHydrated(true); }, [waitForHydration]);
   const router = useRouter(),
     ref = useRef<HTMLFormElement>(null);
   useEffect(() => {
@@ -44,9 +48,9 @@ export function Form({
       className={inline ? 'inline-form' : 'edit-form'}
     >
       {operation && <input type="hidden" name="action" value={operation} />}
-      {children}
+      {waitForHydration ? <fieldset disabled={!hydrated}>{children}</fieldset> : children}
       <div className="form-footer">
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" disabled={pending || (waitForHydration && !hydrated)}>
           {pending ? 'در حال ثبت…' : caption}
         </Button>
         {!pending && state.error && (

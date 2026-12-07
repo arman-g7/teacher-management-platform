@@ -5,7 +5,7 @@ import { authenticate } from '@/app/actions';
 import { Form } from '@/components/controls';
 import { Input } from '@/components/forms';
 export default async function Login() {
-  if (await identity()) redirect('/');
+  if (await identity()) redirect('/dashboard');
   return (
     <main className="login">
       <div className="login-art">

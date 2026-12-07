@@ -30,7 +30,7 @@ export async function requireUser(role?: User['role'], allowChange = false) {
   const user = await identity();
   if (!user) redirect('/login');
   if (user.must_change && !allowChange) redirect('/profile');
-  if (role && user.role !== role) redirect('/');
+  if (role && user.role !== role) redirect('/dashboard');
   return user;
 }
 export async function limit(key: string, max: number, seconds: number) {
